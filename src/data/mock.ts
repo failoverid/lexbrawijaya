@@ -1,4 +1,4 @@
-import type { ConfigOption, CurrentUser, JenisCount } from "@/types";
+import type { ConfigOption, JenisCount } from "@/types";
 
 // Data mock sementara (fiktif). Diganti respons FastAPI saat backend siap.
 
@@ -28,8 +28,3 @@ export const SUGGESTIONS = [
   { tag: "Masa studi", question: "Batas masa studi program sarjana?" },
   { tag: "Kelulusan", question: "Aturan terbaru tentang yudisium?" },
 ];
-
-export const CURRENT_USER: CurrentUser = {
-  name: "Peneliti Hukum",
-  role: "Arsip Nasional",
-};

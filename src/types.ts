@@ -18,6 +18,8 @@ export interface AskRequest {
   as_of: string | null;
   config: ConfigId;
   deep_search: boolean;
+  conversation_id?: string;
+  doc_id?: string;
 }
 
 export interface Citation {
@@ -57,6 +59,7 @@ export interface AskResponse {
   related_doc_count: number;
   passages_analyzed: number;
   latency_ms: number;
+  conversation_id?: string | null;
 }
 
 export interface DocSummary {
@@ -132,7 +135,14 @@ export interface DocListResponse {
   total: number;
 }
 
-export interface CurrentUser {
-  name: string;
-  role: string;
+export interface Me {
+  name: string | null;
+  auth_required: boolean;
+}
+
+export interface Conversation {
+  id: string;
+  title: string;
+  /** detik epoch */
+  updated: number;
 }

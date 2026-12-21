@@ -1,0 +1,52 @@
+{
+ "naive/bm25": {
+  "recall@5": 0.52,
+  "recall@10": 0.58,
+  "ndcg@10": 0.447,
+  "mrr@10": 0.429,
+  "n": 50,
+  "ctx_chars_top5": 2966,
+  "n_chunks": 54106,
+  "latency_ms": 79
+ },
+ "structure/bm25": {
+  "recall@5": 0.67,
+  "recall@10": 0.8,
+  "ndcg@10": 0.602,
+  "mrr@10": 0.558,
+  "n": 50,
+  "ctx_chars_top5": 12343,
+  "n_chunks": 15845,
+  "latency_ms": 34
+ },
+ "structure/hybrid": {
+  "recall@5": 0.67,
+  "recall@10": 0.8,
+  "ndcg@10": 0.602,
+  "mrr@10": 0.558,
+  "n": 50,
+  "ctx_chars_top5": 12343,
+  "n_chunks": 15845,
+  "latency_ms": 27
+ },
+ "structure/hybrid+waktu (B3)": {
+  "recall@5": 0.73,
+  "recall@10": 0.81,
+  "ndcg@10": 0.641,
+  "mrr@10": 0.615,
+  "n": 50,
+  "ctx_chars_top5": 10415,
+  "n_chunks": 15845,
+  "latency_ms": 31
+ },
+ "hier/hybrid+waktu": {
+  "recall@5": 0.73,
+  "recall@10": 0.83,
+  "ndcg@10": 0.657,
+  "mrr@10": 0.63,
+  "n": 50,
+  "ctx_chars_top5": 7683,
+  "n_chunks": 19122,
+  "latency_ms": 28
+ }
+}

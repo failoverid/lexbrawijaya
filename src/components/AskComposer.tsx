@@ -1,4 +1,4 @@
-import { ArrowUp, Calendar, Paperclip, Sparkles } from "lucide-react";
+import { ArrowUp, Calendar, Sparkles } from "lucide-react";
 import { useRef, useState } from "react";
 import { ConfigPicker } from "./ConfigPicker";
 import { CONFIGS, DEFAULT_CONFIG } from "@/data/mock";
@@ -60,14 +60,6 @@ export function AskComposer({ onSubmit, busy, initialQuestion = "", compact }: A
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-1.5 pb-1">
         <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            className="focus-ring rounded-full p-2 text-ink-soft transition-colors hover:bg-white/10 hover:text-ink"
-            aria-label="Lampirkan dokumen"
-            title="Lampirkan dokumen"
-          >
-            <Paperclip size={18} />
-          </button>
           <button
             type="button"
             onClick={() => setDeepSearch((v) => !v)}

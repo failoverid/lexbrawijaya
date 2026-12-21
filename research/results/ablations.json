@@ -1,0 +1,74 @@
+[
+ {
+  "ablation": "A3: no-verifier (B3)",
+  "cfg": "B3",
+  "verdict_acc": 0.4,
+  "false_conf": 0,
+  "ev_recall": 0.967,
+  "cit_prec": 0.51,
+  "latency_s": 0.111
+ },
+ {
+  "ablation": "A3: verifier+repair (B4)",
+  "cfg": "B4",
+  "verdict_acc": 0.4,
+  "false_conf": 0,
+  "ev_recall": 0.967,
+  "cit_prec": 0.51,
+  "latency_s": 0.049
+ },
+ {
+  "ablation": "A5: without-tool (B4)",
+  "cfg": "B4",
+  "verdict_acc": 0.4,
+  "false_conf": 0,
+  "ev_recall": 0.967,
+  "cit_prec": 0.51,
+  "latency_s": 0.052
+ },
+ {
+  "ablation": "A5: with-tool (B6)",
+  "cfg": "B6",
+  "verdict_acc": 0.4,
+  "false_conf": 0,
+  "ev_recall": 0.967,
+  "cit_prec": 0.51,
+  "latency_s": 0.061
+ },
+ {
+  "ablation": "A6: fixed-retrieval (B2)",
+  "cfg": "B2",
+  "verdict_acc": 0.4,
+  "false_conf": 0,
+  "ev_recall": 0.833,
+  "cit_prec": 0.354,
+  "latency_s": 0.032
+ },
+ {
+  "ablation": "A6: adaptive-retrieval (B4)",
+  "cfg": "B4",
+  "verdict_acc": 0.4,
+  "false_conf": 0,
+  "ev_recall": 0.967,
+  "cit_prec": 0.51,
+  "latency_s": 0.049
+ },
+ {
+  "ablation": "A7: budget-low (~2k)",
+  "cfg": "top_k=2",
+  "verdict_acc": "-",
+  "false_conf": "-",
+  "ev_recall": 0.333,
+  "cit_prec": "-",
+  "latency_s": "ctx=7220ch"
+ },
+ {
+  "ablation": "A7: budget-high (~6k)",
+  "cfg": "top_k=5",
+  "verdict_acc": "-",
+  "false_conf": "-",
+  "ev_recall": 0.4,
+  "cit_prec": "-",
+  "latency_s": "ctx=14334ch"
+ }
+]

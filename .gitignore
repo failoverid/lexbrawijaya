@@ -1,5 +1,36 @@
+# Dependencies & build
 node_modules
 dist
-.env.local
 __pycache__
 *.pyc
+*.py[cod]
+
+# Environment & secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Runtime database (contains user accounts, sessions, chat history)
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Large research data, model caches & artifacts
+research/Users/
+research/drive/
+research/ocr_txt/
+research/corpus_chunks_*.jsonl
+research/index/*.npy
+research/adapter/*.safetensors
+*.safetensors
+*.npy
+*.bin
+*.gguf
+
+# Temp & OS files
+*.log
+~$*
+.DS_Store
+Thumbs.db

@@ -1,42 +1,76 @@
 import { ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { AnswerCard } from "@/components/AnswerCard";
 import { AskComposer, type ComposerState } from "@/components/AskComposer";
 import { SUGGESTIONS } from "@/data/mock";
 import { api } from "@/lib/api";
 import type { AskResponse } from "@/types";
 
-// run_id -> hasil tanya, disimpan di memori tab ini saja (bukan dari server).
-const runCache = new Map<string, { question: string; data: AskResponse }>();
-
 export function AskPage() {
-  const { runId } = useParams();
+  const { convId } = useParams();
+  const [params] = useSearchParams();
+  const docId = params.get("doc") ?? undefined;
   const navigate = useNavigate();
-  const [entry, setEntry] = useState(runId ? runCache.get(runId) : undefined);
-  const [busy, setBusy] = useState(false);
+  const [turns, setTurns] = useState<AskResponse[]>([]);
+  const [pending, setPending] = useState("");
+  const [error, setError] = useState("");
+  const busy = pending !== "";
+  // percakapan yang giliran-gilirannya sedang ada di layar
+  const shown = useRef<string>();
 
   useEffect(() => {
-    setEntry(runId ? runCache.get(runId) : undefined);
-  }, [runId]);
+    if (convId && convId === shown.current) return;
+    shown.current = convId;
+    setTurns([]);
+    setError("");
+    if (!convId) return;
+    api
+      .getConversation(convId)
+      .then((t) => shown.current === convId && setTurns(t))
+      .catch((e: Error) => shown.current === convId && setError(e.message));
+  }, [convId]);
 
   const ask = async (state: ComposerState) => {
-    setBusy(true);
+    if (busy) return;
+    setPending(state.question);
+    setError("");
     try {
       const data = await api.ask({
         question: state.question,
         as_of: state.asOf,
         config: state.config,
         deep_search: state.deepSearch,
+        conversation_id: convId,
+        doc_id: docId,
       });
-      runCache.set(data.run_id, { question: state.question, data });
-      navigate(`/tanya/${data.run_id}`);
+      setTurns((t) => [...t, data]);
+      const next = data.conversation_id;
+      if (next && next !== convId) {
+        shown.current = next;
+        navigate(`/tanya/${next}${docId ? `?doc=${docId}` : ""}`);
+      }
+    } catch (e) {
+      setError((e as Error).message);
     } finally {
-      setBusy(false);
+      setPending("");
     }
   };
 
-  if (!entry) {
+  const notices = (
+    <>
+      {docId && (
+        <p className="text-[12px] text-ink-muted">
+          Pencarian dibatasi ke satu dokumen.{" "}
+          <Link to="/tanya" className="text-aqua hover:underline">Cari di semua dokumen</Link>
+        </p>
+      )}
+      {busy && <p role="status" className="text-[13px] text-aqua">Mencari dan memverifikasi jawaban...</p>}
+      {error && <p role="alert" className="text-[13px] text-danger">{error}</p>}
+    </>
+  );
+
+  if (turns.length === 0 && !convId) {
     return (
       <div className="relative flex flex-1 flex-col items-center justify-center gap-8 py-16 text-center">
         <div
@@ -59,6 +93,8 @@ export function AskPage() {
         <div className="relative flex w-full max-w-[820px] justify-center">
           <AskComposer onSubmit={ask} busy={busy} />
         </div>
+
+        <div className="relative flex flex-col gap-1">{notices}</div>
 
         <div className="grid w-full max-w-[820px] grid-cols-1 gap-2.5 sm:grid-cols-3">
           {SUGGESTIONS.map((s) => (
@@ -84,13 +120,20 @@ export function AskPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-[820px] flex-1 flex-col gap-6 pb-32 pt-6">
-      <div className="flex flex-col items-end gap-1.5 self-end">
-        <div className="max-w-xl rounded-2xl rounded-tr-sm bg-brand/25 p-4 shadow-glass">
-          <p className="text-[15px] leading-relaxed text-ink">{entry.question}</p>
+      {turns.map((t) => (
+        <div key={t.run_id} className="flex flex-col gap-4">
+          <div className="max-w-xl self-end rounded-2xl rounded-tr-sm bg-brand/25 p-4 shadow-glass">
+            <p className="text-[15px] leading-relaxed text-ink">{t.question}</p>
+          </div>
+          <AnswerCard data={t} />
         </div>
-      </div>
-
-      <AnswerCard data={entry.data} />
+      ))}
+      {pending && (
+        <div className="max-w-xl self-end rounded-2xl rounded-tr-sm bg-brand/25 p-4 shadow-glass">
+          <p className="text-[15px] leading-relaxed text-ink">{pending}</p>
+        </div>
+      )}
+      {notices}
 
       <div className="sticky bottom-4 mt-2">
         <AskComposer onSubmit={ask} busy={busy} compact />

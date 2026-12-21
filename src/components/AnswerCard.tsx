@@ -1,8 +1,10 @@
 import { ChevronDown, CircleCheck, Circle, Clipboard, FileDown, Gauge, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { CitationCard } from "./CitationCard";
 import { VerdictBadge } from "./VerdictBadge";
 import { formatDate } from "@/lib/format";
+import { api } from "@/lib/api";
 import type { AskResponse } from "@/types";
 
 /** Pisah teks jawaban di penanda [n] agar bisa dirender sebagai tautan ke sitasi. */
@@ -25,6 +27,10 @@ function renderAnswer(text: string) {
 export function AnswerCard({ data }: { data: AskResponse }) {
   const [claimsOpen, setClaimsOpen] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [vote, setVote] = useState<1 | -1>();
+
+  const rate = (value: 1 | -1) =>
+    api.feedback(data.run_id, value).then(() => setVote(value)).catch((e: Error) => window.alert(e.message));
 
   if (data.verdict === "unknown") {
     return (
@@ -36,12 +42,12 @@ export function AnswerCard({ data }: { data: AskResponse }) {
           <span>&middot;</span>
           <span>Ambang batas {data.confidence_threshold.toFixed(2)}</span>
         </div>
-        <button
-          type="button"
+        <Link
+          to="/dokumen"
           className="focus-ring mt-1 inline-flex w-fit items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-white/[0.12]"
         >
           Lihat dokumen terkait ({data.related_doc_count} naskah)
-        </button>
+        </Link>
       </section>
     );
   }
@@ -133,16 +139,17 @@ export function AnswerCard({ data }: { data: AskResponse }) {
           </button>
           <button
             type="button"
+            onClick={() => window.print()}
             className="focus-ring inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-3 py-1.5 text-[12px] text-ink-soft transition-colors hover:bg-white/10 hover:text-ink"
           >
             <FileDown size={14} />
             Ekspor PDF
           </button>
           <span className="mx-1 h-4 w-px bg-glass-border" />
-          <button type="button" aria-label="Akurat" className="focus-ring rounded-full p-1.5 text-ink-soft hover:bg-white/10 hover:text-lime">
+          <button type="button" aria-label="Akurat" aria-pressed={vote === 1} onClick={() => rate(1)} className="focus-ring rounded-full p-1.5 text-ink-soft aria-pressed:text-lime hover:bg-white/10 hover:text-lime">
             <ThumbsUp size={16} />
           </button>
-          <button type="button" aria-label="Perlu koreksi" className="focus-ring rounded-full p-1.5 text-ink-soft hover:bg-white/10 hover:text-danger">
+          <button type="button" aria-label="Perlu koreksi" aria-pressed={vote === -1} onClick={() => rate(-1)} className="focus-ring rounded-full p-1.5 text-ink-soft aria-pressed:text-danger hover:bg-white/10 hover:text-danger">
             <ThumbsDown size={16} />
           </button>
         </div>

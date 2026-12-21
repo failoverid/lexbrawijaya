@@ -17,11 +17,19 @@ DocStatus = Literal["berlaku", "diubah", "dicabut"]
 DocType = Literal["peraturan", "keputusan", "pedoman", "surat-edaran"]
 
 
+class Turn(BaseModel):
+    question: str
+    answer: str
+
+
 class AskRequest(BaseModel):
-    question: str = Field(min_length=1)
-    as_of: Optional[str] = None  # YYYY-MM-DD; None = hari ini
+    question: str = Field(min_length=1, max_length=12000)
+    as_of: Optional[str] = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")  # YYYY-MM-DD; None = hari ini
     config: ConfigId = "B6"
-    deep_search: bool = True
+    deep_search: bool = True  # True: planner + verifier LLM terpisah (lebih teliti, lebih lambat)
+    conversation_id: Optional[str] = Field(default=None, max_length=40)
+    doc_id: Optional[str] = Field(default=None, max_length=40)  # batasi pencarian ke satu dokumen
+    history: list[Turn] = Field(default_factory=list)  # diisi server dari percakapan tersimpan
 
 
 class Citation(BaseModel):
@@ -56,6 +64,11 @@ class AskResponse(BaseModel):
     related_doc_count: int
     passages_analyzed: int
     latency_ms: int
+    effective_config: Optional[str] = None  # konfigurasi yang benar-benar dijalankan (B5 -> B4)
+    conversation_id: Optional[str] = None
+    model: Optional[str] = None
+    tokens: dict[str, int] = Field(default_factory=dict)
+    trace: list[str] = Field(default_factory=list)
 
 
 class DocSummary(BaseModel):

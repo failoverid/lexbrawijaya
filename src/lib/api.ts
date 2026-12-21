@@ -4,10 +4,12 @@ import { JENIS } from "@/data/mock";
 import type {
   AskRequest,
   AskResponse,
+  Conversation,
   DocDetail,
   DocListResponse,
   DocType,
   JenisCount,
+  Me,
 } from "@/types";
 
 // Klien API tipis untuk FastAPI. Vite meneruskan /api ke http://localhost:8000.
@@ -23,7 +25,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
   });
   if (!res.ok) {
-    throw new Error(`API ${res.status}: ${await res.text()}`);
+    // Sesi habis: muat ulang supaya form masuk tampil.
+    if (res.status === 401 && path !== "/auth/login") window.location.reload();
+    const detail = await res.json().then((b) => b.detail).catch(() => null);
+    throw new Error(typeof detail === "string" ? detail : `Permintaan gagal (${res.status}).`);
   }
   return res.json() as Promise<T>;
 }
@@ -34,6 +39,30 @@ export interface DocQuery {
 }
 
 export const api = {
+  async me(): Promise<Me> {
+    if (USE_MOCK) return { name: null, auth_required: false };
+    return request<Me>("/auth/me");
+  },
+
+  login: (name: string, password: string) =>
+    request("/auth/login", { method: "POST", body: JSON.stringify({ name, password }) }),
+
+  logout: () => request("/auth/logout", { method: "POST" }),
+
+  async listConversations(): Promise<Conversation[]> {
+    if (USE_MOCK) return [];
+    return request<Conversation[]>("/conversations");
+  },
+
+  getConversation: (id: string) => request<AskResponse[]>(`/conversations/${encodeURIComponent(id)}`),
+
+  deleteConversation: (id: string) =>
+    request(`/conversations/${encodeURIComponent(id)}`, { method: "DELETE" }),
+
+  async feedback(run_id: string, value: 1 | -1): Promise<void> {
+    if (!USE_MOCK) await request("/feedback", { method: "POST", body: JSON.stringify({ run_id, value }) });
+  },
+
   async ask(body: AskRequest): Promise<AskResponse> {
     if (USE_MOCK) {
       await wait(900);

@@ -1,0 +1,12 @@
+{
+ "seed": 2026,
+ "qids": [
+  "Q0248",
+  "Q0338"
+ ],
+ "runs": 1,
+ "model": "gemini-4-hydrogen-low",
+ "prompt_version": "c08dad7f3be3",
+ "prompt_sha": "50c9809dad2a5f226c58b9d9ded11aacca3119d464dc47e6132e6ac15dcd68a7",
+ "manifest_sha": "75db26306890e293d6d13cd7535779c679305bbe8a5ac4df9236d1366dd5a737"
+}

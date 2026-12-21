@@ -1,0 +1,5 @@
+FROM qwen2.5:1.5b
+ADAPTER D:/Work/IR/adapter
+PARAMETER num_ctx 4096
+PARAMETER temperature 0
+PARAMETER seed 42

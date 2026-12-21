@@ -14,7 +14,7 @@ export function DocumentDetailPage() {
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
-    api.getDocument(id).then((d) => !cancelled && setDoc(d));
+    api.getDocument(id).then((d) => !cancelled && setDoc(d)).catch(() => !cancelled && setDoc(null));
     return () => {
       cancelled = true;
     };
@@ -43,10 +43,10 @@ export function DocumentDetailPage() {
       </nav>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="focus-ring flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3.5 py-2 text-[13px] text-ink hover:bg-white/10">
+        <a href={`/api/files/${doc.id}`} target="_blank" rel="noreferrer" className="focus-ring flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3.5 py-2 text-[13px] text-ink hover:bg-white/10">
           <Clipboard size={16} className="text-danger" />
           Unduh PDF Asli <span className="text-ink-muted">{(doc.size_kb / 1024).toFixed(1)} MB</span>
-        </button>
+        </a>
         <button
           type="button"
           onClick={() => navigator.clipboard?.writeText(window.location.href).catch(() => {})}

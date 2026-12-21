@@ -1,0 +1,282 @@
+[
+ {
+  "qid": "Q0248",
+  "cfg": "B0",
+  "run": 1,
+  "answer": "Generator tidak tersedia saat ini.",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 2311,
+   "output_tokens": 262,
+   "thinking_tokens": 230,
+   "cache_read_tokens": 17886,
+   "total_tokens": 2573
+  },
+  "trace": [],
+  "verdict_ok": false,
+  "false_conf": false,
+  "ev_recall": 0.0,
+  "cit_prec": 0.0,
+  "f1": 0.046511627906976744,
+  "latency": 6.025
+ },
+ {
+  "qid": "Q0338",
+  "cfg": "B0",
+  "run": 1,
+  "answer": "Generator tidak tersedia saat ini.",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 2065,
+   "output_tokens": 298,
+   "thinking_tokens": 255,
+   "cache_read_tokens": 18133,
+   "total_tokens": 2363
+  },
+  "trace": [],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": null,
+  "cit_prec": null,
+  "f1": null,
+  "latency": 6.942
+ },
+ {
+  "qid": "Q0248",
+  "cfg": "B1",
+  "run": 1,
+  "answer": "Generator tidak tersedia saat ini.",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 2121,
+   "output_tokens": 198,
+   "thinking_tokens": 169,
+   "cache_read_tokens": 18133,
+   "total_tokens": 2319
+  },
+  "trace": [],
+  "verdict_ok": false,
+  "false_conf": false,
+  "ev_recall": 0.0,
+  "cit_prec": 0.0,
+  "f1": 0.046511627906976744,
+  "latency": 6.553
+ },
+ {
+  "qid": "Q0338",
+  "cfg": "B1",
+  "run": 1,
+  "answer": "Generator tidak tersedia saat ini.",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 2116,
+   "output_tokens": 226,
+   "thinking_tokens": 184,
+   "cache_read_tokens": 18133,
+   "total_tokens": 2342
+  },
+  "trace": [],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": null,
+  "cit_prec": null,
+  "f1": null,
+  "latency": 7.222
+ },
+ {
+  "qid": "Q0248",
+  "cfg": "B2",
+  "run": 1,
+  "answer": "Saat menyusun perencanaan peningkatan kompetensi Dosen UB melalui jenjang pendidikan yang lebih tinggi, Dekan harus memuat informasi mengenai: (a) jenis kompetensi atau program studi yang dibutuhkan, (b) bidang ilmu yang direncanakan, (c) kualifikasi akademik calon, (d) jangka waktu, dan (e) sumber biaya [1][2].",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 2766,
+   "output_tokens": 338,
+   "thinking_tokens": 183,
+   "cache_read_tokens": 18580,
+   "total_tokens": 3104
+  },
+  "trace": [
+   "retrieval: 5 passage, cakupan 0.52"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": 1.0,
+  "cit_prec": 0.2,
+  "f1": 0.5609756097560976,
+  "latency": 7.812
+ },
+ {
+  "qid": "Q0338",
+  "cfg": "B2",
+  "run": 1,
+  "answer": "Besaran tunjangan kinerja pribadi yang diterima oleh dosen pembimbing setiap bulan tidak tercantum dalam passage yang diberikan [4].",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 3496,
+   "output_tokens": 364,
+   "thinking_tokens": 256,
+   "cache_read_tokens": 18580,
+   "total_tokens": 3860
+  },
+  "trace": [
+   "retrieval: 5 passage, cakupan 0.69"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": null,
+  "cit_prec": null,
+  "f1": null,
+  "latency": 13.067
+ },
+ {
+  "qid": "Q0248",
+  "cfg": "B3",
+  "run": 1,
+  "answer": "Saat menyusun perencanaan peningkatan kompetensi dosen UB melalui jenjang pendidikan yang lebih tinggi, Dekan harus memuat informasi mengenai jenis kompetensi atau program studi yang dibutuhkan, bidang ilmu yang direncanakan, kualifikasi akademik calon, jangka waktu, dan sumber biaya [1].",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 2750,
+   "output_tokens": 312,
+   "thinking_tokens": 185,
+   "cache_read_tokens": 19233,
+   "total_tokens": 3062
+  },
+  "trace": [
+   "retrieval: 5 passage, cakupan 0.68"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": 1.0,
+  "cit_prec": 0.2,
+  "f1": 0.6052631578947368,
+  "latency": 10.328
+ },
+ {
+  "qid": "Q0338",
+  "cfg": "B3",
+  "run": 1,
+  "answer": "Informasi mengenai besaran tunjangan kinerja pribadi yang diterima oleh dosen pembimbing setiap bulan tidak tersedia dalam passage.",
+  "tokens": {
+   "calls": 1,
+   "input_tokens": 3465,
+   "output_tokens": 437,
+   "thinking_tokens": 376,
+   "cache_read_tokens": 18580,
+   "total_tokens": 3902
+  },
+  "trace": [
+   "retrieval: 5 passage, cakupan 0.64"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": null,
+  "cit_prec": null,
+  "f1": null,
+  "latency": 10.668
+ },
+ {
+  "qid": "Q0248",
+  "cfg": "B4",
+  "run": 1,
+  "answer": "Dekan harus memuat informasi mengenai jenis kompetensi atau program studi yang dibutuhkan, bidang ilmu yang direncanakan, kualifikasi akademik calon, jangka waktu, serta sumber biaya [1].",
+  "tokens": {
+   "calls": 3,
+   "input_tokens": 25400,
+   "output_tokens": 607,
+   "thinking_tokens": 458,
+   "cache_read_tokens": 37125,
+   "total_tokens": 26007
+  },
+  "trace": [
+   "planner: kueri diperluas",
+   "retrieval: 5 passage, cakupan 0.82",
+   "verifier LLM: 1/1 klaim lolos"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": 1.0,
+  "cit_prec": 0.2,
+  "f1": 0.6666666666666666,
+  "latency": 19.4
+ },
+ {
+  "qid": "Q0338",
+  "cfg": "B4",
+  "run": 1,
+  "answer": "Informasi mengenai besaran tunjangan kinerja pribadi yang diterima oleh dosen pembimbing setiap bulan tidak tersedia dalam dokumen yang diberikan.",
+  "tokens": {
+   "calls": 2,
+   "input_tokens": 5262,
+   "output_tokens": 559,
+   "thinking_tokens": 478,
+   "cache_read_tokens": 37310,
+   "total_tokens": 5821
+  },
+  "trace": [
+   "planner: kueri diperluas",
+   "retrieval: 5 passage, cakupan 0.68"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": null,
+  "cit_prec": null,
+  "f1": null,
+  "latency": 14.003
+ },
+ {
+  "qid": "Q0248",
+  "cfg": "B6",
+  "run": 1,
+  "answer": "Saat menyusun perencanaan peningkatan kompetensi Dosen UB melalui jenjang pendidikan yang lebih tinggi, Dekan harus memuat informasi mengenai jenis kompetensi atau program studi yang dibutuhkan, bidang ilmu yang direncanakan, kualifikasi akademik calon, jangka waktu, dan sumber biaya [1].",
+  "tokens": {
+   "calls": 6,
+   "input_tokens": 14584,
+   "output_tokens": 1432,
+   "thinking_tokens": 1171,
+   "cache_read_tokens": 111203,
+   "total_tokens": 16016
+  },
+  "trace": [
+   "planner: kueri diperluas",
+   "agen langkah 1: search_corpus (2 passage baru)",
+   "agen langkah 2: search_corpus (3 passage baru)",
+   "agen langkah 3: search_corpus (3 passage baru)",
+   "retrieval: 7 passage, cakupan 0.73",
+   "verifier LLM: 1/1 klaim lolos"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": 1.0,
+  "cit_prec": 0.14285714285714285,
+  "f1": 0.6052631578947368,
+  "latency": 38.764
+ },
+ {
+  "qid": "Q0338",
+  "cfg": "B6",
+  "run": 1,
+  "answer": "Maaf, informasi mengenai besaran tunjangan kinerja pribadi yang diterima oleh dosen pembimbing setiap bulan tidak ditemukan dalam passage yang diberikan.",
+  "tokens": {
+   "calls": 5,
+   "input_tokens": 13320,
+   "output_tokens": 1481,
+   "thinking_tokens": 1317,
+   "cache_read_tokens": 92336,
+   "total_tokens": 14801
+  },
+  "trace": [
+   "planner: kueri diperluas",
+   "agen langkah 1: search_corpus (3 passage baru)",
+   "agen langkah 2: search_corpus (1 passage baru)",
+   "agen langkah 3: search_corpus (1 passage baru)",
+   "retrieval: 7 passage, cakupan 0.91"
+  ],
+  "verdict_ok": true,
+  "false_conf": false,
+  "ev_recall": null,
+  "cit_prec": null,
+  "f1": null,
+  "latency": 33.611
+ }
+]

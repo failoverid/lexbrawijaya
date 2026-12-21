@@ -1,12 +1,11 @@
-import { Pin, Plus, Search, Table2 } from "lucide-react";
+import { Pin, Search, Table2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { DocumentCard } from "@/components/DocumentCard";
 import { StatusBadge } from "@/components/StatusBadge";
-import { JENIS } from "@/data/mock";
 import { api } from "@/lib/api";
 import { formatDate, formatSize } from "@/lib/format";
-import type { DocSummary, DocType } from "@/types";
+import type { DocSummary, DocType, JenisCount } from "@/types";
 
 export function DocumentsPage() {
   const [params, setParams] = useSearchParams();
@@ -14,13 +13,21 @@ export function DocumentsPage() {
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [items, setItems] = useState<DocSummary[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [jenisList, setJenisList] = useState<JenisCount[]>([]);
+
+  useEffect(() => {
+    api.listJenis().then(setJenisList).catch(() => {});
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setError("");
     api
       .listDocuments({ q: query, jenis })
       .then((res) => !cancelled && setItems(res.items))
+      .catch((e: Error) => !cancelled && setError(e.message))
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
@@ -29,7 +36,7 @@ export function DocumentsPage() {
 
   const pinned = useMemo(() => items.filter((d) => d.pinned), [items]);
   const rest = useMemo(() => items.filter((d) => !d.pinned), [items]);
-  const jenisLabel = JENIS.find((j) => j.id === (jenis ?? "semua"))?.label ?? "Semua";
+  const jenisLabel = jenisList.find((j) => j.id === (jenis ?? "semua"))?.label ?? "Semua";
 
   return (
     <div className="flex w-full flex-col gap-8 py-8">
@@ -62,19 +69,12 @@ export function DocumentsPage() {
               className="w-full min-w-0 bg-transparent text-[13px] text-ink placeholder:text-ink-muted focus:outline-none"
             />
           </div>
-          <button
-            type="button"
-            className="focus-ring flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl bg-brand px-5 text-[14px] font-bold text-ink shadow-[0_4px_24px_rgba(107,65,199,0.45)] transition-colors hover:bg-brand/90"
-          >
-            <Plus size={18} />
-            Tambah Dokumen
-          </button>
         </div>
       </section>
 
       {/* Sub-menu jenis (mirror dari sidebar, untuk layar kecil / akses cepat) */}
       <div className="-mt-3 flex flex-wrap gap-1.5 lg:hidden">
-        {JENIS.map((j) => {
+        {jenisList.map((j) => {
           const active = (jenis ?? "semua") === j.id;
           return (
             <Link
@@ -87,6 +87,8 @@ export function DocumentsPage() {
           );
         })}
       </div>
+
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
 
       {loading ? (
         <p className="text-sm text-ink-muted">Memuat dokumen...</p>
